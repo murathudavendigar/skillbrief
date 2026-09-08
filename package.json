@@ -1,0 +1,41 @@
+{
+  "name": "skillbrief",
+  "version": "1.0.0",
+  "description": "Generate Agent Skills (SKILL.md) from your repository — Cursor, Claude Code, Codex. Zero dependencies.",
+  "main": "src/index.js",
+  "bin": {
+    "skillbrief": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/test.js"
+  },
+  "keywords": [
+    "ai",
+    "agent-skills",
+    "skills",
+    "skill.md",
+    "cursor",
+    "claude",
+    "codex",
+    "cli",
+    "developer-tools",
+    "llm",
+    "agents.md"
+  ],
+  "author": "Murat Hüdavendigâr Öncü",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/murathudavendigar/skillbrief.git"
+  },
+  "homepage": "https://www.npmjs.com/package/skillbrief"
+}
