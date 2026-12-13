@@ -49,6 +49,22 @@ function idsOf(skills) {
   return skills.map((s) => s.id);
 }
 
+// ── database commands ─────────────────────────────────────────
+test("database skill lists the repo's real script names", () => {
+  const skills = planSkills(
+    {
+      name: "x",
+      database: "Prisma ORM",
+      packageManager: "pnpm",
+      scripts: { "db:push": "prisma db push", lint: "eslint ." },
+    },
+    [],
+  );
+  const md = skills.find((s) => s.id === "database-changes").files["SKILL.md"];
+  assert.ok(md.includes("`pnpm run db:push`"));
+  assert.ok(!md.includes("`pnpm run lint` — "));
+});
+
 // ── validate ──────────────────────────────────────────────────
 test("slugify lowercases and hyphenates", () => {
   assert.strictEqual(slugifySkillName("@acme/My App"), "acme-my-app");

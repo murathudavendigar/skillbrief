@@ -42,6 +42,14 @@ function scriptLine(pm, name, cmd) {
   return `- \`${pm} run ${name}\` — \`${cmd}\``;
 }
 
+function dbScripts(analysis) {
+  return Object.entries(analysis.scripts || {}).filter(
+    ([name, cmd]) =>
+      /^(db|migrate|seed|prisma|drizzle)\b|:(migrate|seed)\b/i.test(name) ||
+      /\b(prisma (migrate|db)|drizzle-kit)\b/.test(cmd),
+  );
+}
+
 function verifySteps(analysis) {
   const pm = analysis.packageManager || "npm";
   const scripts = analysis.scripts || {};
@@ -227,7 +235,7 @@ function makeDbSkill(analysis, tree) {
       ? "Edit the existing Prisma schema (often `prisma/schema.prisma`)."
       : "Edit the Prisma schema in the existing prisma directory.";
     steps = `1. ${schema}
-2. Run the migrate script already in package.json (often \`prisma migrate dev\` / \`db:migrate\`).
+2. Run the migration with the script in package.json (see Commands below if listed).
 3. Access data only through the existing Prisma client. Do not write ad-hoc SQL unless the repo already does.`;
   } else if (/drizzle/i.test(db || "")) {
     steps = `1. Change schema files next to the existing Drizzle schema.
@@ -239,6 +247,11 @@ function makeDbSkill(analysis, tree) {
 3. Match how neighboring features read/write tables.`;
   }
 
+  const found = dbScripts(analysis);
+  const commands = found.length
+    ? `\n## Commands\n${found.map(([k, v]) => scriptLine(analysis.packageManager || "npm", k, v)).join("\n")}\n`
+    : "";
+
   const body = `# Database changes (${db})
 
 ## When to use
@@ -249,7 +262,7 @@ Pure presentation changes, copy updates, or refactors that never touch data.
 
 ## Steps
 ${steps}
-
+${commands}
 ## Verify
 ${verifySteps(analysis).map((s) => `- ${s}`).join("\n")}`;
 
